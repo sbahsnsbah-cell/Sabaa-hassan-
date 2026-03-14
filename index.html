@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة Sabaa Hassan</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; line-height: 1.6; }
+        
+        /* حركة الاسم */
+        .animated-name {
+            font-size: 3rem;
+            color: #3498db;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); color: #e74c3c; }
+        }
+
+        /* القائمة */
+        nav ul { background: #333; padding: 10px; list-style: none; display: flex; justify-content: center; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; }
+
+        /* الأقسام */
+        section { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        img { max-width: 100%; border-radius: 8px; }
+        video { width: 100%; border-radius: 8px; margin-top: 10px; }
+
+        /* الجدول */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #3498db; color: white; }
+
+        /* النموذج */
+        input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { cursor: pointer; background: #27ae60; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #219150; }
+
+        /* الوقت */
+        #datetime { font-weight: bold; color: #555; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- عرض الوقت والتاريخ -->
+    <div id="datetime"></div>
+
+    <!-- الاسم مع الحركة -->
+    <h1 class="animated-name">Sabaa Hassan</h1>
+
+    <!-- القائمة -->
+    <nav>
+        <ul>
+            <li><a href="#media">الوسائط</a></li>
+            <li><a href="#data">البيانات</a></li>
+            <li><a href="#register">التسجيل</a></li>
+        </ul>
+    </nav>
+
+    <!-- صورة وفيديو -->
+    <section id="media">
+        <h2>معرض الوسائط</h2>
+        <p>صورة توضيحية:</p>
+        <img src="https://via.placeholder.com" alt="صورة Sabaa">
+        
+        <p>عرض فيديو:</p>
+        <video controls>
+            <source src="movie.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </section>
+
+    <!-- جدول بيانات -->
+    <section id="data">
+        <h2>جدول البيانات</h2>
+        <table>
+            <tr>
+                <th>المادة</th>
+                <th>الدرجة</th>
+            </tr>
+            <tr>
+                <td>تصميم الويب</td>
+                <td>امتياز</td>
+            </tr>
+            <tr>
+                <td>البرمجة</td>
+                <td>جيد جداً</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- نموذج تسجيل وزر تفاعلي -->
+    <section id="register">
+        <h2>نموذج التسجيل</h2>
+        <form id="myBtn">
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <button type="button" onclick="showAlert()">إرسال البيانات (زر تفاعلي)</button>
+        </form>
+    </section>
+
+    <script>
+        // دالة عرض الوقت والتاريخ
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('datetime').innerHTML = "التاريخ والوقت الحالي: " + now.toLocaleString('ar-EG');
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // دالة الزر التفاعلي
+        function showAlert() {
+            alert("أهلاً بكِ يا صبا حسن! تم استلام بياناتك بنجاح.");
+        }
+    </script>
+
+</body>
+</html>
